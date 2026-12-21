@@ -12,7 +12,8 @@
     "audit:seo": "node scripts/audit-site.mjs",
     "audit:overlap": "node \"C:\\Users\\Administrator\\.gemini\\config\\skills\\bing-blog-seo\\scripts\\overlap.mjs\" docs",
     "audit:bing": "node \"C:\\Users\\Administrator\\.gemini\\config\\skills\\bing-blog-seo\\scripts\\check.mjs\" docs/.vitepress/dist https://2027jichangtuijian.vip",
-    "generate:content": "node scripts/generate-content.mjs"
+    "generate:content": "node scripts/generate-content.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "vue": "^3.5.13"
