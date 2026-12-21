@@ -1,0 +1,40 @@
+/* =====================================================================
+   2027jichangtuijian.vip — V2.0 Motion & Micro-Interaction
+   ===================================================================== */
+
+@keyframes edFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ed-enter {
+  animation: edFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ed-enter-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.ed-enter-delay-2 {
+  animation-delay: 0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-enter,
+  .ed-enter-delay-1,
+  .ed-enter-delay-2 {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

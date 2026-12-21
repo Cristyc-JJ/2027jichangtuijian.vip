@@ -1,0 +1,259 @@
+/* =====================================================================
+   2027jichangtuijian.vip — V2.0 Internal Article & Sidebar Layout
+   ===================================================================== */
+
+.VPDoc {
+  background: var(--ed-bg-main);
+}
+
+.VPDoc .container {
+  max-width: 1540px;
+}
+
+.VPDoc .content {
+  padding: 28px 32px 72px;
+}
+
+.VPDoc .content-container {
+  max-width: 860px;
+}
+
+.VPDoc:not(.has-sidebar) .content {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+@media (max-width: 960px) {
+  .VPDoc .content {
+    padding: 20px 18px 56px;
+  }
+}
+
+.VPSidebar {
+  background: var(--ed-bg-main);
+  border-right: 1px solid var(--ed-rule);
+}
+
+.VPSidebarItem .text {
+  font-size: 13.5px;
+  color: var(--ed-ink-soft);
+}
+
+.VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--ed-brand);
+  font-weight: 700;
+}
+
+/* Right TOC Outline */
+.VPDocAsideOutline .outline-title {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ed-muted);
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--ed-brand);
+  font-weight: 650;
+}
+
+/* Article Typography Surface (Open Editorial Paper) */
+.vp-doc {
+  background: var(--ed-bg-pure);
+  border-radius: var(--ed-r-lg);
+  padding: 40px 46px;
+  box-shadow: var(--ed-shadow-sm);
+  font-size: 16px;
+  line-height: 1.86;
+  color: var(--ed-ink-soft);
+}
+
+@media (max-width: 768px) {
+  .vp-doc {
+    padding: 24px 20px;
+    border-radius: var(--ed-r-md);
+    font-size: 15.5px;
+  }
+}
+
+.vp-doc h1 {
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.24;
+  color: var(--ed-ink);
+  margin: 0 0 18px;
+}
+
+.vp-doc h2 {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  border-top: none;
+  padding-top: 24px;
+  margin-top: 32px;
+  color: var(--ed-ink);
+}
+
+.vp-doc h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 22px;
+  color: var(--ed-ink);
+}
+
+.vp-doc a {
+  color: var(--ed-brand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.vp-doc a:hover {
+  text-decoration: underline;
+}
+
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 22px 0;
+  border-radius: var(--ed-r-md);
+  background: var(--ed-bg-pure);
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.vp-doc th {
+  background: var(--ed-bg-soft);
+  color: var(--ed-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 13px 16px;
+  white-space: nowrap;
+  border: none;
+}
+
+.vp-doc td {
+  padding: 12px 16px;
+  font-size: 14px;
+  border: none;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.vp-doc .custom-block.info,
+.vp-doc .custom-block.tip {
+  border-radius: var(--ed-r-md);
+  border: none;
+  background: var(--ed-ice-soft);
+  padding: 16px 20px;
+}
+
+/* Breadcrumb & Article Meta Header */
+.ed-doc-header {
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 0 4px;
+  font-size: 12.5px;
+  color: var(--ed-muted);
+}
+
+.ed-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-breadcrumb a {
+  color: var(--ed-muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ed-breadcrumb a:hover {
+  color: var(--ed-brand);
+}
+
+.ed-doc-meta-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Aside Editorial Spotlight */
+.ed-aside-spotlight {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: var(--ed-r-md);
+  background: var(--ed-bg-soft);
+  display: grid;
+  gap: 10px;
+}
+
+.ed-aside-kicker {
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  color: var(--ed-brand);
+  text-transform: uppercase;
+}
+
+.ed-aside-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ed-aside-brand img {
+  width: 36px;
+  height: 36px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.ed-aside-brand strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ed-ink);
+}
+
+.ed-aside-brand span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ed-muted);
+}
+
+.ed-aside-note {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ed-ink-soft);
+  margin: 0;
+}
+
+.ed-aside-cta,
+a.ed-aside-cta,
+.vp-doc a.ed-aside-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: var(--ed-r-pill);
+  background: var(--ed-brand);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+
+.ed-aside-cta:hover,
+a.ed-aside-cta:hover {
+  background: var(--ed-brand-hover);
+  color: #ffffff;
+  text-decoration: none;
+}

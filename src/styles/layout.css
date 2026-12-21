@@ -1,0 +1,277 @@
+/* =====================================================================
+   2027jichangtuijian.vip — V2.0 Global Layout, Nav & Shared Controls
+   ===================================================================== */
+
+.ed-container {
+  width: 100%;
+  max-width: var(--ed-container);
+  margin: 0 auto;
+  padding: 0 var(--ed-gutter);
+}
+
+@media (max-width: 768px) {
+  .ed-container {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ed-container {
+    padding: 0 16px;
+  }
+}
+
+.ed-band {
+  padding: 88px 0;
+}
+
+.ed-band-compact {
+  padding: 64px 0;
+}
+
+@media (max-width: 768px) {
+  .ed-band {
+    padding: 58px 0;
+  }
+  .ed-band-compact {
+    padding: 44px 0;
+  }
+}
+
+.ed-surface-main {
+  background: var(--ed-bg-main);
+}
+
+.ed-surface-pure {
+  background: var(--ed-bg-pure);
+}
+
+.ed-surface-soft {
+  background: var(--ed-bg-soft);
+}
+
+.ed-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 44px;
+}
+
+@media (max-width: 640px) {
+  .ed-section-header {
+    margin-bottom: 28px;
+  }
+}
+
+.ed-section-header-copy {
+  max-width: 660px;
+  display: grid;
+  gap: 12px;
+}
+
+/* Unified Editorial Actions */
+.ed-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--ed-r-pill);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ed-action:hover {
+  transform: translateY(-1.5px);
+}
+
+.ed-action-primary,
+a.ed-action-primary,
+.vp-doc a.ed-action-primary {
+  background: var(--ed-brand);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(49, 95, 232, 0.5);
+}
+
+.ed-action-primary:hover,
+a.ed-action-primary:hover,
+.vp-doc a.ed-action-primary:hover {
+  background: var(--ed-brand-hover);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 14px 28px -10px rgba(49, 95, 232, 0.55);
+}
+
+.ed-action-ink {
+  background: var(--ed-ink);
+  color: #ffffff;
+}
+
+.ed-action-ink:hover {
+  background: var(--ed-brand);
+}
+
+.ed-action-soft {
+  background: var(--ed-ice-soft);
+  color: var(--ed-brand);
+}
+
+.ed-action-soft:hover {
+  background: var(--ed-ice);
+}
+
+.ed-action-outline {
+  background: transparent;
+  color: var(--ed-ink);
+  border-color: var(--ed-rule-strong);
+}
+
+.ed-action-outline:hover {
+  border-color: var(--ed-brand);
+  color: var(--ed-brand);
+}
+
+.ed-action-sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.ed-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ed-ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--ed-rule-strong);
+  padding-bottom: 3px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.ed-text-link:hover {
+  color: var(--ed-brand);
+  border-color: var(--ed-brand);
+}
+
+/* Badges / Tags */
+.ed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--ed-r-pill);
+  font-size: 11.5px;
+  font-weight: 650;
+  background: var(--ed-bg-soft);
+  color: var(--ed-muted);
+}
+
+.ed-tag-brand {
+  background: var(--ed-ice);
+  color: var(--ed-brand);
+}
+
+.ed-tag-plain {
+  background: rgba(23, 32, 51, 0.045);
+  color: var(--ed-ink-soft);
+}
+
+/* Backwards compatibility utility aliases for inner components */
+.obs-tabular { font-variant-numeric: tabular-nums; }
+.obs-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 650; background: var(--ed-bg-soft); color: var(--ed-muted); }
+.obs-pill-accent { background: var(--ed-ice-soft); color: var(--ed-brand); }
+.obs-pill-sponsored { background: var(--ed-ice); color: var(--ed-brand); }
+.obs-pill-pending { background: rgba(23, 32, 51, 0.05); color: var(--ed-muted); }
+.obs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 650; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease; }
+.obs-btn-primary,
+a.obs-btn-primary,
+.vp-doc a.obs-btn-primary {
+  background: var(--ed-brand);
+  color: #ffffff;
+}
+.obs-btn-primary:hover,
+a.obs-btn-primary:hover,
+.vp-doc a.obs-btn-primary:hover {
+  background: var(--ed-brand-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+.obs-btn-navy,
+a.obs-btn-navy,
+.vp-doc a.obs-btn-navy {
+  background: var(--ed-ice-soft);
+  color: var(--ed-brand);
+}
+.obs-btn-ghost,
+a.obs-btn-ghost,
+.vp-doc a.obs-btn-ghost {
+  background: transparent;
+  color: var(--ed-ink);
+  border-color: var(--ed-rule-strong);
+}
+
+/* Navbar Refinement */
+.VPNavBar {
+  background: rgba(248, 250, 252, 0.84) !important;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--ed-rule) !important;
+}
+
+.VPNavBar .title {
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  color: var(--ed-ink);
+}
+
+.VPNavBarMenuLink {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--ed-ink-soft) !important;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--ed-brand) !important;
+}
+
+.VPHome {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Unleash full widescreen width for custom 3-column portal homepage */
+.VPHome .VPHomeContent,
+.VPHome .container {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.VPHome .vp-doc {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  max-width: none;
+}
+
+/* Use overflow-x: clip (NOT hidden) so position: sticky rails work seamlessly */
+.VPContent,
+.VPDoc,
+.ed-home,
+.p3-page {
+  min-width: 0;
+  overflow-x: clip;
+}

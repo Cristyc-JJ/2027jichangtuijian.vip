@@ -1,0 +1,87 @@
+/* =====================================================================
+   2027jichangtuijian.vip — V2.0 Design Tokens
+   Direction: Luxury Editorial · Minimal Magazine · Glacier White
+   ===================================================================== */
+
+:root {
+  /* Core Palette (Exact V2 Specification) */
+  --ed-bg-main: #f8fafc;       /* 主背景 */
+  --ed-bg-pure: #ffffff;       /* 内容背景 */
+  --ed-bg-soft: #f0f5fc;       /* 辅助背景 */
+  --ed-ice: #ddeaff;           /* 冰晶蓝 */
+  --ed-ice-soft: #edf4ff;      /* 浅冰雾 */
+
+  --ed-brand: #315fe8;         /* 品牌蓝 */
+  --ed-brand-hover: #244ed1;
+  --ed-brand-tint: rgba(49, 95, 232, 0.08);
+  --ed-brand-glow: rgba(49, 95, 232, 0.14);
+
+  --ed-ink: #172033;           /* 深文字 */
+  --ed-ink-soft: #3a465c;
+  --ed-muted: #737e90;         /* 次级文字 */
+  --ed-subtle: #96a1b2;
+
+  /* Hairlines & Surfaces */
+  --ed-rule: rgba(23, 32, 51, 0.08);
+  --ed-rule-strong: rgba(23, 32, 51, 0.14);
+  --ed-glass: rgba(255, 255, 255, 0.78);
+
+  /* Radii */
+  --ed-r-sm: 10px;
+  --ed-r-md: 16px;
+  --ed-r-lg: 22px;
+  --ed-r-xl: 28px;
+  --ed-r-pill: 999px;
+
+  /* Shadows (Restrained, Luminous) */
+  --ed-shadow-sm: 0 4px 16px -6px rgba(23, 32, 51, 0.06);
+  --ed-shadow-md: 0 14px 36px -16px rgba(23, 32, 51, 0.10), 0 2px 8px -2px rgba(23, 32, 51, 0.03);
+  --ed-shadow-lg: 0 24px 60px -24px rgba(49, 95, 232, 0.16), 0 6px 18px -6px rgba(23, 32, 51, 0.05);
+
+  /* Layout Rhythm — V3.0 Widescreen Portal */
+  --ed-container: 1520px;
+  --ed-gutter: 28px;
+  --ed-nav-h: 72px;
+
+  /* Fonts */
+  --ed-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --ed-font-num: 'Inter', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+
+  /* VitePress Variable Alignment */
+  --vp-font-family-base: var(--ed-font-sans);
+  --vp-c-bg: var(--ed-bg-main);
+  --vp-c-bg-alt: var(--ed-bg-soft);
+  --vp-c-bg-elv: var(--ed-bg-pure);
+  --vp-c-bg-soft: var(--ed-bg-soft);
+  --vp-c-text-1: var(--ed-ink);
+  --vp-c-text-2: var(--ed-ink-soft);
+  --vp-c-text-3: var(--ed-muted);
+  --vp-c-border: var(--ed-rule);
+  --vp-c-divider: var(--ed-rule);
+  --vp-c-gutter: var(--ed-rule);
+  --vp-c-brand-1: var(--ed-brand);
+  --vp-c-brand-2: var(--ed-brand-hover);
+  --vp-c-brand-3: #5b82f2;
+  --vp-c-brand-soft: var(--ed-ice-soft);
+  --vp-nav-height: var(--ed-nav-h);
+  --vp-sidebar-width: 244px;
+  --vp-layout-max-width: 1560px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  max-width: 100%;
+  background: var(--ed-bg-main);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
