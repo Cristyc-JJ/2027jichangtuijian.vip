@@ -7,14 +7,11 @@ const emit = defineEmits<{
   (e: 'revealed'): void
 }>()
 
-// 'stage' = interactive scroll-driven curtain | 'auto' = button auto-play | 'done' = exited
+// 'stage' = interactive curtain | 'auto' = auto-opening | 'done' = exited
 const phase = ref<'stage' | 'auto' | 'done'>('stage')
 const forcedReplay = ref(false)
-
-// Scroll-driven curtain progress (0 = closed, 1 = fully open)
-const targetProgress = ref(0)
 const openProgress = ref(0)
-let rafId: number | null = null
+
 let autoTimer: ReturnType<typeof setTimeout> | null = null
 let touchStartY = 0
 
@@ -26,26 +23,21 @@ function markSeen() {
   }
 }
 
-function stopLoop() {
-  if (rafId !== null) {
-    cancelAnimationFrame(rafId)
-    rafId = null
-  }
-  if (autoTimer) {
-    clearTimeout(autoTimer)
-    autoTimer = null
-  }
-}
-
 function setBodyScrollLock(locked: boolean) {
   if (typeof document === 'undefined') return
   document.documentElement.style.overflow = locked ? 'hidden' : ''
   document.body.style.overflow = locked ? 'hidden' : ''
 }
 
+function clearTimers() {
+  if (autoTimer) {
+    clearTimeout(autoTimer)
+    autoTimer = null
+  }
+}
+
 function finishReveal() {
-  stopLoop()
-  targetProgress.value = 1
+  clearTimers()
   openProgress.value = 1
   phase.value = 'done'
   forcedReplay.value = false
@@ -54,54 +46,41 @@ function finishReveal() {
   emit('revealed')
 }
 
-function tick() {
-  if (phase.value === 'done') {
-    rafId = null
-    return
-  }
-  const diff = targetProgress.value - openProgress.value
-  openProgress.value += diff * 0.14
-  if (Math.abs(diff) < 0.002) {
-    openProgress.value = targetProgress.value
-  }
-  if (openProgress.value >= 0.985 && targetProgress.value >= 1) {
+function startAutoOpen() {
+  if (phase.value === 'done') return
+  clearTimers()
+  phase.value = 'auto'
+  openProgress.value = 1
+  autoTimer = setTimeout(() => {
     finishReveal()
-    return
-  }
-  rafId = requestAnimationFrame(tick)
+  }, 1100)
 }
 
-function ensureLoop() {
-  if (rafId === null && phase.value !== 'done') {
-    rafId = requestAnimationFrame(tick)
+function advanceProgress(delta: number) {
+  if (phase.value !== 'stage') return
+  const next = Math.min(1, Math.max(0, openProgress.value + delta))
+  openProgress.value = next
+  // Once pulled past 62%, smoothly finish parting the rest of the curtain
+  if (next >= 0.62) {
+    startAutoOpen()
   }
 }
 
 function handleWheel(e: WheelEvent) {
   if (phase.value !== 'stage') return
-  // Intercept vertical scroll while stage curtain is still covering the page
-  if (e.deltaY !== 0) {
-    e.preventDefault()
-    e.stopPropagation()
-    const step = e.deltaY / 420
-    targetProgress.value = Math.min(1, Math.max(0, targetProgress.value + step))
-    ensureLoop()
-    // Once user pulls past 70%, gently finish parting the rest of the curtain
-    if (targetProgress.value >= 0.70) {
-      targetProgress.value = 1
-    }
-  }
-}
+  if (e.deltaY === 0) return
+  e.preventDefault()
+  e.stopPropagation()
 
-function handleKeydown(e: KeyboardEvent) {
-  if (phase.value !== 'stage') return
-  if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-    e.preventDefault()
-    targetProgress.value = Math.min(1, targetProgress.value + 0.35)
-    ensureLoop()
-    if (targetProgress.value >= 0.70) {
-      targetProgress.value = 1
-    }
+  // Normalize wheel delta (some mice report small line deltas or 100px steps)
+  const raw = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY
+  if (raw > 0) {
+    // Instant tactile response: at least 26% per downward notch
+    const step = Math.max(0.26, Math.min(0.45, raw / 280))
+    advanceProgress(step)
+  } else {
+    const step = Math.max(-0.25, raw / 320)
+    advanceProgress(step)
   }
 }
 
@@ -114,26 +93,22 @@ function handleTouchMove(e: TouchEvent) {
   if (phase.value !== 'stage') return
   const y = e.touches[0]?.clientY ?? touchStartY
   const dy = touchStartY - y
-  if (Math.abs(dy) > 2) {
+  if (Math.abs(dy) > 4) {
     e.preventDefault()
     touchStartY = y
-    targetProgress.value = Math.min(1, Math.max(0, targetProgress.value + dy / 420))
-    ensureLoop()
-    if (targetProgress.value >= 0.74) {
-      targetProgress.value = 1
-    }
+    advanceProgress(dy / 260)
   }
 }
 
-function startAutoOpen() {
-  if (phase.value === 'done') return
-  phase.value = 'auto'
-  targetProgress.value = 1
-  ensureLoop()
-  // Safety finish fallback in case tab is throttled
-  autoTimer = setTimeout(() => {
-    if (phase.value !== 'done') finishReveal()
-  }, 2400)
+function handleKeydown(e: KeyboardEvent) {
+  if (phase.value !== 'stage') return
+  if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+    e.preventDefault()
+    advanceProgress(0.35)
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault()
+    advanceProgress(-0.25)
+  }
 }
 
 function skipPremiere() {
@@ -141,14 +116,8 @@ function skipPremiere() {
 }
 
 function replayPremiere() {
-  try {
-    localStorage.removeItem(STORAGE_KEY)
-  } catch {
-    // ignore
-  }
-  stopLoop()
+  clearTimers()
   forcedReplay.value = true
-  targetProgress.value = 0
   openProgress.value = 0
   phase.value = 'stage'
   window.scrollTo({ top: 0, behavior: 'auto' })
@@ -159,7 +128,7 @@ defineExpose({ replayPremiere })
 
 const leftCurtainStyle = computed(() => {
   const p = openProgress.value
-  const tx = -(p * 104)
+  const tx = -(p * 105)
   const ry = p * 20
   const sx = p * -1.4
   return {
@@ -169,7 +138,7 @@ const leftCurtainStyle = computed(() => {
 
 const rightCurtainStyle = computed(() => {
   const p = openProgress.value
-  const tx = p * 104
+  const tx = p * 105
   const ry = -(p * 20)
   const sx = p * 1.4
   return {
@@ -179,46 +148,38 @@ const rightCurtainStyle = computed(() => {
 
 const centerStyle = computed(() => {
   const p = openProgress.value
-  const opacity = Math.max(0, 1 - p * 1.65)
-  const scale = 1 + p * 0.08
-  const ty = -(p * 34)
   return {
-    opacity,
-    transform: `translate3d(0, ${ty}px, 0) scale(${scale})`
+    opacity: Math.max(0, 1 - p * 1.5),
+    transform: `translate3d(0, ${-(p * 32)}px, 0) scale(${1 + p * 0.06})`
   }
 })
 
-const backdropStyle = computed(() => {
-  const p = openProgress.value
-  return {
-    opacity: Math.max(0, 1 - Math.pow(p, 1.35))
-  }
-})
+const backdropStyle = computed(() => ({
+  opacity: Math.max(0, 1 - Math.pow(openProgress.value, 1.25))
+}))
 
 const slitStyle = computed(() => {
   const p = openProgress.value
   return {
-    opacity: p > 0.01 ? Math.min(1, p * 2.2) * (1 - p * 0.85) : 0,
-    width: `${Math.max(2, p * 90)}vw`
+    opacity: p > 0.01 ? Math.min(1, p * 2) * (1 - p * 0.8) : 0,
+    width: `${Math.max(2, p * 92)}vw`
   }
 })
 
 onMounted(() => {
-  // Always bind listeners so scroll/touch/keys immediately part the curtains
   window.addEventListener('wheel', handleWheel, { passive: false })
   window.addEventListener('touchstart', handleTouchStart, { passive: true })
   window.addEventListener('touchmove', handleTouchMove, { passive: false })
   window.addEventListener('keydown', handleKeydown)
 
-  // Always show the Premiere Stage on every homepage visit
+  // Always show the dynamic Premiere Stage on every homepage visit
   phase.value = 'stage'
-  targetProgress.value = 0
   openProgress.value = 0
   setBodyScrollLock(true)
 })
 
 onUnmounted(() => {
-  stopLoop()
+  clearTimers()
   setBodyScrollLock(false)
   window.removeEventListener('wheel', handleWheel)
   window.removeEventListener('touchstart', handleTouchStart)
@@ -277,8 +238,8 @@ onUnmounted(() => {
           <span>开启2027年度榜单</span>
         </button>
 
-        <div class="prm-scroll-cue" aria-hidden="true">
-          <span class="prm-mouse"><span class="prm-wheel-dot" /></span>
+        <div class="prm-scroll-cue">
+          <span class="prm-mouse" aria-hidden="true"><span class="prm-wheel-dot" /></span>
           <span>向下滚动滚轮拉开幕布</span>
           <em class="ed-num">{{ Math.round(openProgress * 100) }}%</em>
         </div>
@@ -321,6 +282,7 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 70% 60% at 50% 42%, #112957 0%, #07132c 52%, #020611 100%);
+  transition: opacity 0.65s ease;
   pointer-events: none;
 }
 
@@ -345,6 +307,7 @@ onUnmounted(() => {
   transform: translateX(-50%);
   background: linear-gradient(180deg, rgba(219, 234, 254, 0.65) 0%, rgba(147, 197, 253, 0.42) 55%, rgba(219, 234, 254, 0.15) 100%);
   box-shadow: 0 0 80px 28px rgba(96, 165, 250, 0.32);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
   pointer-events: none;
 }
 
@@ -395,9 +358,7 @@ onUnmounted(() => {
   border-top: 1px solid rgba(191, 219, 254, 0.08);
 }
 
-/* =====================================================================
-   Outer Track (Scroll-Driven Opening) + Inner Fabric (Continuous Wind!)
-   ===================================================================== */
+/* Outer Track: Instant GPU-smoothed transform transition */
 .prm-curtain-track {
   position: absolute;
   top: -3%;
@@ -407,6 +368,11 @@ onUnmounted(() => {
   transform-style: preserve-3d;
   will-change: transform;
   pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prm-root.is-auto .prm-curtain-track {
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .prm-left-track {
@@ -482,7 +448,6 @@ onUnmounted(() => {
   50%      { background-position: -26px 0, 0 0; }
 }
 
-/* Moving vertical light ripple across folds */
 .prm-curtain-ripple {
   position: absolute;
   inset: 0;
@@ -532,6 +497,7 @@ onUnmounted(() => {
   text-align: center;
   padding: 28px 24px;
   max-width: 780px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
   will-change: transform, opacity;
 }
 
@@ -610,7 +576,6 @@ onUnmounted(() => {
   box-shadow: 0 24px 52px -12px rgba(59, 130, 246, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* Scroll Wheel Cue */
 .prm-scroll-cue {
   display: inline-flex;
   align-items: center;
