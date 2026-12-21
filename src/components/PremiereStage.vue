@@ -204,28 +204,16 @@ const slitStyle = computed(() => {
 })
 
 onMounted(() => {
-  // Always bind listeners so replayPremiere() works even under reduced-motion
+  // Always bind listeners so scroll/touch/keys immediately part the curtains
   window.addEventListener('wheel', handleWheel, { passive: false })
   window.addEventListener('touchstart', handleTouchStart, { passive: true })
   window.addEventListener('touchmove', handleTouchMove, { passive: false })
   window.addEventListener('keydown', handleKeydown)
 
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    phase.value = 'done'
-    setBodyScrollLock(false)
-    emit('revealed')
-    return
-  }
-  try {
-    if (localStorage.getItem(STORAGE_KEY) === '1') {
-      phase.value = 'done'
-      setBodyScrollLock(false)
-      emit('revealed')
-      return
-    }
-  } catch {
-    // ignore
-  }
+  // Always show the Premiere Stage on every homepage visit
+  phase.value = 'stage'
+  targetProgress.value = 0
+  openProgress.value = 0
   setBodyScrollLock(true)
 })
 
@@ -678,11 +666,5 @@ onUnmounted(() => {
 
 .prm-skip-btn:hover {
   color: #ffffff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .prm-root:not(.is-forced) {
-    display: none !important;
-  }
 }
 </style>
