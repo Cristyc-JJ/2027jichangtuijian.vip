@@ -22,6 +22,7 @@ export interface BrandRecord {
   logo: string
   logoVerified: boolean
   officialRegisterUrl: string
+  officialRegisterUrls?: string[]
   isCommercialLead?: boolean
   disclosure: string
   tagline: string
@@ -41,6 +42,12 @@ export interface BrandRecord {
   lastVerified: string
 }
 
+export const EDGENOVA_REGISTER_URLS = [
+  'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9'
+] as const
+
 export const BRANDS: BrandRecord[] = [
   {
     id: 'edgenova',
@@ -50,7 +57,8 @@ export const BRANDS: BrandRecord[] = [
     englishName: 'EdgeNova',
     logo: '/logos/brands/edgenova.webp',
     logoVerified: true,
-    officialRegisterUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    officialRegisterUrl: EDGENOVA_REGISTER_URLS[0],
+    officialRegisterUrls: [...EDGENOVA_REGISTER_URLS],
     isCommercialLead: true,
     disclosure: '本站唯一重点商业主推合作方（推广链接已标注 sponsored）',
     tagline: '低门槛体验月付与轻量年付双档结构清晰的年度重点观察品牌',

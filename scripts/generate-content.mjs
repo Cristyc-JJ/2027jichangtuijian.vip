@@ -11,7 +11,7 @@ function writeDoc(relPath, content) {
 }
 
 const BRANDS = [
-  { id: 'edgenova', rank: 1, tier: 'S', name: '边缘节点', en: 'EdgeNova', url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9', lead: true, comp: 82, clients: 'Clash Verge Rev、Mihomo、Shadowrocket、Stash、v2rayN、v2rayNG、sing-box、Hiddify、Karing' },
+  { id: 'edgenova', rank: 1, tier: 'S', name: '边缘节点', en: 'EdgeNova', url: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9', lead: true, comp: 82, clients: 'Clash Verge Rev、Mihomo、Shadowrocket、Stash、v2rayN、v2rayNG、sing-box、Hiddify、Karing' },
   { id: 'jilianyun', rank: 2, tier: 'S', name: '极连云', en: '', url: 'https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5', lead: false, comp: 55, clients: 'Clash Verge Rev、Shadowrocket、v2rayN、v2rayNG、Mihomo' },
   { id: 'guangnianti', rank: 3, tier: 'S', name: '光年梯', en: '', url: 'https://gnt001.gntvipaff.cc/#/?code=MGibKzrz', lead: false, comp: 54, clients: 'Clash Verge Rev、Shadowrocket、v2rayN、sing-box、Hiddify' },
   { id: 'sujie', rank: 4, tier: 'A', name: '速界', en: 'SpeedWorld', url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY', lead: false, comp: 52, clients: 'Clash Verge Rev、Mihomo、Shadowrocket、v2rayN、v2rayNG' },

@@ -59,4 +59,4 @@ lastVerified: 2026-12-21
 - [返回 12 家品牌档案库](/brands/)
 - [2027 年度机场推荐排行榜](/ranking/2027/)
 - [打开品牌横向对比工具](/brands/compare)
-- <a href="https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="sponsored noopener noreferrer">前往 边缘节点 EdgeNova 官方注册入口 ↗</a>
+- <a href="https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="sponsored noopener noreferrer">前往 边缘节点 EdgeNova 官方注册入口 ↗</a>

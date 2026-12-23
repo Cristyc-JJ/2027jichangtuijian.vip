@@ -19,6 +19,24 @@ import SiteFooter from '../../../src/components/SiteFooter.vue'
 import ReadingProgress from '../../../src/components/ReadingProgress.vue'
 import PortalRightRail from '../../../src/components/PortalRightRail.vue'
 import FaqExplorer from '../../../src/components/FaqExplorer.vue'
+import { EDGENOVA_REGISTER_URLS } from '../../../data/brands'
+
+function setupEdgeNovaRandomRedirect() {
+  if (typeof window === 'undefined' || (window as any).__edgenovaRandomBound) return
+  ;(window as any).__edgenovaRandomBound = true
+
+  const randomizeAnchor = (event: Event) => {
+    const target = event.target as Element | null
+    const anchor = target?.closest?.('a[href*="edgenovaaff.cc"]') as HTMLAnchorElement | null
+    if (!anchor) return
+    const nextUrl = EDGENOVA_REGISTER_URLS[Math.floor(Math.random() * EDGENOVA_REGISTER_URLS.length)]
+    anchor.href = nextUrl
+  }
+
+  document.addEventListener('click', randomizeAnchor, true)
+  document.addEventListener('auxclick', randomizeAnchor, true)
+  document.addEventListener('contextmenu', randomizeAnchor, true)
+}
 
 function formatDate(raw: unknown): string {
   if (!raw) return '2026-12-21'
@@ -81,5 +99,6 @@ export default {
     app.component('CostCalculator', CostCalculator)
     app.component('ToolDirectory', ToolDirectory)
     app.component('FaqExplorer', FaqExplorer)
+    setupEdgeNovaRandomRedirect()
   }
 }
